@@ -1,5 +1,7 @@
 # LTM-R1.3 — Dependency & Runtime Audit
 
+> **Superseded target architecture:** IndexedDB, StorageManager, BroadcastChannel, persistent-storage tests and demo/default CSV deployment proposals below are superseded. Target runtime is session-only with explicit Open/Export CSV. See [ADR-001](adr-001-csv-only-framework.md), [master plan](master-plan.md) and [functional parity matrix](functional-parity-matrix.md).
+
 Date: 2026-12-01. Source baseline: [e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). See [inventory](source-inventory.md) and [functional inventory](functional-inventory.md). Static source inspection plus current official documentation; no npm install, real-browser execution, HTTP Origin/CORS probes or deployed site tests performed.
 
 ## Runtime and build boundary
