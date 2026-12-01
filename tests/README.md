@@ -14,3 +14,7 @@ npx playwright install --with-deps chromium
 npm test
 ```
 For a machine with browser system libraries installed, use npx playwright install chromium. npm test builds and verifies dist before running tests. To run unit or E2E separately, build first. Tests use a local preview server; no network provider calls, no real research corpus. Fixtures never included in dist. Known vulnerable baseline libraries must not be used to process untrusted data; remediation and full license review remain release gates. Do not publish test reports containing data.
+
+## R3.2 migrated Catalogue Core tests
+
+Select a Python development virtual environment and run `python3 -m pip install -r tests/oracle/requirements.txt` before `npm test` or `npm run test:unit` (JS/Python parity test invokes python3). `npm run test:oracle` runs the independent Python suite. Python is not required for static build/preview or browser runtime. Fixtures are synthetic; source core is preserved exactly.
