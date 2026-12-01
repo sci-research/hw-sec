@@ -1,6 +1,6 @@
 # LTM-R2.2 — Package & Dependency Configuration
 
-Date: 2026-12-01. Status: PARTIAL — manifest/toolchain committed; dependency resolution and lockfile blocked by environment network access. No fake lockfile.
+Date: 2026-12-01. Status: COMPLETE for dependency configuration and locked installation — original local DNS blocker resolved on GitHub runner. See [R2.3 build evidence](static-build.md). Security remediation and full license review remain release gates.
 
 ## Toolchain
 - Node.js 24.22.2 LTS, npm 11.19.1 (official archive: https://nodejs.org/en/download/archive/v24.22.2).
@@ -43,3 +43,6 @@ Check exact Node/npm versions; if npm differs install the pinned npm with the se
 - Authentic package-lock.json, npm ci, audit and license verification: BLOCKED / NOT RUN.
 - Runtime test and build: not in R2.2.
 - Next: R2.2 completion gate (generate lock and verify install), then R2.3. R2.6 cannot accept bootstrap before unresolved gate is addressed.
+
+## Resolution (R2.3)
+GitHub Actions run [46680018188](https://github.com/sci-research/hw-sec/actions/runs/46680018188) generated genuine lockfile, installed 111 packages and committed lockfile at 2d1d29d. npm audit completed with exit 1 (3 high, 1 moderate, 1 low); retain original blocker text as historical evidence, not current status. No release approval.
