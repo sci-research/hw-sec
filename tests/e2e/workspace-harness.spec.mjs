@@ -2,8 +2,8 @@ import {test,expect} from "@playwright/test";
 import {resolve} from "node:path";
 
 async function mountHarness(page) {
-  await page.goto("./");
-  // Test-only isolated module integration. No source module is added to dist.
+  await page.goto("about:blank");
+  // Test-only isolated module integration. Keep this isolated from the real manager page.
   for(const path of [
     "src/core/catalogue-core.js","src/core/publication-tags.js",
     "node_modules/markdown-it/dist/markdown-it.min.js",
