@@ -2,7 +2,7 @@
 
 Data-independent browser framework for scientific literature management, structured research notes and research analytics.
 
-**Status:** application baseline integrated. R3 baseline accepted (106/106 tests passed). R3.8a dependency remediation accepted: zero known npm audit findings and 106/106 regression tests passed. User-requested Pages development preview deployment is in progress; final production release acceptance remains separate.
+**Status:** application baseline integrated. R3 baseline accepted (106/106 tests passed). R3.8a dependency remediation accepted: zero known npm audit findings and 106/106 regression tests passed. [Live application development preview](https://sci-research.github.io/hw-sec/) deployed and verified (91 published assets match manifest); final production release acceptance remains separate.
 
 Open user-selected CSV, edit/import, analyze and export updated catalogue. No default dataset or persistent browser/server database. Keep your own CSV backups; closing or reloading loses unexported changes.
 
@@ -28,4 +28,4 @@ npm run preview
 
 Open http://127.0.0.1:8080/hw-sec/ with synthetic CSV while full session lifecycle acceptance is pending. Pages deployment uses `.github/workflows/pages.yml` (explicit preview trigger or manually approved release, security audit + regression required). Select GitHub Actions as the Pages source, not branch/Jekyll. Do not publish repository root or raw src/; only verified dist/.
 
-Source baseline: [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Next: verify the development preview, then R4 session lifecycle.
+Source baseline: [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Next: R4.1 Catalogue State Model.
