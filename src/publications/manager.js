@@ -3,8 +3,13 @@
  const C=Catalogue, $=id=>document.getElementById(id);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const names={k:["Target Platform & Architecture","Protected Assets","Security Properties","Threats & Attack Mechanisms","Attacker Model","Attack Surfaces & System States","MTD Transformation Mechanisms","Movement & Runtime Control","Complementary Security Mechanisms","Security Effectiveness","Performance & Resource Efficiency","Correctness & Operational Constraints"],c:["Theory & Formal Model","Attack & Vulnerability Analysis","Security Mechanism","Architecture & Implementation","Evaluation & Verification Method","Survey & Knowledge Synthesis"],p:["Direct Prior Art","Attack & Security Problem Evidence","Security Mechanism Comparator","Correctness & Architecture Foundation","Evaluation & Methodology Foundation"]};
- let rows=[],dirty=false,loaded=false,sourceName="No CSV loaded",editing=null,editCallback=null,editingConflicts=[],pending=[],lookupToken=0;
- let operationBusy=false,revision=0,openToken=0;
+ const state=CatalogueState.create(C);
+ // Read-only projection of the authoritative state; only syncState assigns these aliases.
+ let rows,dirty,loaded,sourceName,revision;
+ function syncState(s=state.snapshot()){rows=s.rows;dirty=s.dirty;loaded=s.loaded;sourceName=s.source.name;revision=s.revision;return s;}
+ syncState();
+ let editing=null,editCallback=null,editingConflicts=[],pending=[],lookupToken=0;
+ let operationBusy=false,openToken=0,bibInputToken=0;
  let publicationTagEditor=null,workspace=null;
  let currentPaper=null,paperQueue=[],pageMode="list",returnToImport=false,abstractToken=0;
  const say=(message,cls="ok")=>{const n=$("message");n.textContent=message;n.className=cls;};
@@ -46,7 +51,7 @@
  const ids=PublicationTags.ids(r.publication_tags);
  if(!ids.length)tagCell.textContent="—";
  for(const id of ids){const definition=definitions.get(id),chip=el("span",id,"publication-list-tag");chip.title=definition?definition.name:id+" (unconfigured)";if(definition)chip.style.borderLeftColor=definition.color;else chip.classList.add("unconfigured");tagCell.append(chip);}
- tr.append(tagCell);const actions=el("td");actions.append(button("View",()=>viewPaper(r,f)),button("Remove",()=>{if(confirm("Remove "+r.bib_key+"? References using this key may break.")){rows=rows.filter(x=>x!==r);changed();}}));tr.append(actions);body.append(tr);}}
+ tr.append(tagCell);const actions=el("td");actions.append(button("View",()=>viewPaper(r,f)),button("Remove",()=>{if(operationBusy||!rows.includes(r))return;if(confirm("Remove "+r.bib_key+"? References using this key may break.")){commitRows(rows.filter(x=>x!==r));render();}}));tr.append(actions);body.append(tr);}}
  function legacyAnalytics(f){const host=$("charts");host.replaceChildren();const primary=$("pm").value==="primary",works=C.uniqueRows(f);for(const [field,label] of [["year","Year"],["venue","Venue"],["publication_type","Publication type"],["k","Scientific content (K)"],["c","Contribution (C)"],["p",primary?"Primary role (P)":"Any role (P)"],["category","Reading priority"],["evidence","Evidence"],["concepts","Scientific concepts"]]){const box=el("section",undefined,"chart");box.dataset.dimension=field;box.append(el("h3",label));let data;if(field==="concepts"){const m=new Map();for(const r of works){const vals=r.concepts.split(";").map(x=>x.trim()).filter(Boolean);for(const v of new Set(vals.length?vals:["Unassigned"]))m.set(v,(m.get(v)||0)+1);}data=[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}else data=C.stats(works,field,primary);
  if(!data.length)box.append(el("p","No data"));for(const [v,n] of data){const bar=el("div",undefined,"bar"),track=el("div",undefined,"track"),fill=el("div",undefined,"fill");fill.style.width=(100*n/Math.max(1,works.length))+"%";track.append(fill);bar.append(el("span",v),track,el("span",String(n)));box.append(bar);}host.append(box);}
  }
@@ -61,13 +66,45 @@
   $("publicationScopeNote").textContent=config.state==="error"?"Publication configuration unavailable; recorded IDs remain filterable.":config.state==="loading"?"Loading publication groups…":"Tag counts refer to the full catalogue; filters combine with AND.";
  }
  function render(){refreshPublicationScope();selectOptions($("fy"),[...new Set(rows.map(x=>x.year).filter(Boolean))].sort().reverse().concat("__unassigned"),"All",x=>x==="__unassigned"?"Unassigned":x);const f=filtered();$("filteredExportCount").textContent="Export filtered results ("+f.length+" papers)";$("exportListBib").textContent="Export filtered BibTeX ("+f.length+")";summary(f);$("summary").hidden=pageMode!=="list"||!$("analyticsPanel").hidden;if(!$("listPanel").hidden)list(f);if(!$("analyticsPanel").hidden)AnalyticsUI.render(f,$("pm").value==="primary",legacyAnalytics);else AnalyticsUI.dispose();status();}
- function changed(){revision++;dirty=true;if(!loaded)sourceName="New in-memory catalogue";loaded=true;render();}
+ function commitRows(next,expected=revision){
+  state.requireRevision(expected);
+  // An explicitly accepted first Add/DOI/BibTeX record creates the working catalogue.
+  if(!loaded)syncState(state.replace([],{kind:"new",name:"New in-memory catalogue"},expected));
+  return syncState(state.commit(next,revision));
+ }
  for(const id of filters)$(id).addEventListener(id==="query"?"input":"change",render);
  $("reset").onclick=()=>{for(const id of filters)$(id).value=id==="pm"?"any":id==="sort"?"new":"";render();};
  for(const [id,listMode] of [["listTab",true],["analyticsTab",false]])$(id).onclick=()=>{$("listPanel").hidden=!listMode;$("analyticsPanel").hidden=listMode;$("listTab").setAttribute("aria-pressed",String(listMode));$("analyticsTab").setAttribute("aria-pressed",String(!listMode));render();};
- function openData(text,name){const parsed=C.parseCSV(text);if(pageMode==="edit")throw Error("Finish active form edits before opening CSV.");if(pageMode==="view"&&workspace?.pending().length&&!confirm("Discard unsaved workspace drafts?"))return;if(dirty&&!confirm("Discard unsaved changes and open another CSV?"))return;rows=parsed;revision++;dirty=false;loaded=true;sourceName=name;currentPaper=null;paperQueue=[];displayPage("list");const bad=rows.flatMap(r=>C.check(r,rows.filter(x=>x!==r)).errors.map(e=>r.bib_key+": "+e));say(bad.length?"Loaded "+rows.length+" records with validation errors. Correct before exporting.\n"+bad.slice(0,10).join("\n"):"Loaded "+rows.length+" records.",bad.length?"notice":"ok");return true;}
- $("open").onclick=()=>$("csvFile").click();$("csvFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const token=++openToken,start=revision;operationBusy=true;sessionControls();try{const text=await f.text();if(token!==openToken||revision!==start)throw Error("Catalogue changed while reading file. Select the file again.");openData(text,f.name);}catch(err){if(token===openToken)say(err.message,"error");}finally{if(token===openToken){operationBusy=false;sessionControls();}}};
- $("newCatalogue").onclick=()=>{if(!operationBusy)openData(C.csv([]),"New in-memory catalogue");};
+ function openData(parsed,descriptor,expected){
+  state.requireRevision(expected);
+  if(pageMode==="edit")throw Error("Finish active form edits before opening CSV.");
+  if(pageMode==="view"&&workspace?.pending().length&&!confirm("Discard unsaved workspace drafts?"))return false;
+  if(dirty&&!confirm("Discard unsaved changes and "+(descriptor.kind==="new"?"create a new catalogue?":"open another CSV?")))return false;
+  const bad=parsed.flatMap((r,i)=>C.check(r,parsed.filter((_,j)=>j!==i)).errors.map(e=>r.bib_key+": "+e));
+  syncState(state.replace(parsed,descriptor,expected));
+  // Only invalidate other operation contexts after a successful replacement.
+  csvInputToken++;bibInputToken++;lookupToken++;abstractToken++;csvPreviewState=null;
+  editing=null;editCallback=null;editingConflicts=[];publicationTagEditor=null;
+  pending=[];returnToImport=false;currentPaper=null;paperQueue=[];workspace=null;
+  for(const id of ["csvPreviewDialog","csvPasteDialog","importDialog","pasteDialog","doiDialog"])if($(id).open)$(id).close();
+  displayPage("list");
+  say(bad.length?"Loaded "+rows.length+" records with validation errors. Correct before exporting.\n"+bad.slice(0,10).join("\n"):descriptor.kind==="new"?"Created empty catalogue. Export all CSV to keep accepted changes.":"Loaded "+rows.length+" records.",bad.length?"notice":"ok");
+  return true;
+ }
+ $("open").onclick=()=>{if(!operationBusy)$("csvFile").click();};
+ $("csvFile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(pageMode==="edit"){say("Finish active form edits before opening CSV.","error");return;}
+  const token=++openToken,start=revision;operationBusy=true;sessionControls();
+  try{
+   const text=await f.text();
+   if(token!==openToken)return;
+   state.requireRevision(start);
+   openData(C.parseCSV(text),{kind:"csv",name:f.name},start);
+  }catch(err){if(token===openToken)say(err.message,"error");}
+  finally{if(token===openToken){operationBusy=false;sessionControls();}}
+ };
+ $("newCatalogue").onclick=()=>{if(operationBusy)return;try{openData([],{kind:"new",name:"New in-memory catalogue"},revision);}catch(err){say(err.message,"error");}};
  function exportFiltered(format){
   if(operationBusy||pageMode!=="list")return;
   try{
@@ -83,12 +120,12 @@
  }
  for(const format of ["bib","csv","json"])$("exportFiltered-"+format).onclick=()=>exportFiltered(format);
  $("exportListBib").onclick=()=>exportFiltered("bib");
- $("export").onclick=()=>{const errors=rows.flatMap(r=>C.check(r,rows.filter(x=>x!==r)).errors.map(e=>r.bib_key+": "+e));if(errors.length){say("Cannot export:\n"+errors.slice(0,20).join("\n"),"error");return;}if(workspace?.pending().length&&!confirm("Export accepted records only? Unapplied workspace drafts are excluded."))return;if(!rows.length&&!confirm("Export a header-only CSV? Do not use it to replace the existing bibliography."))return;const url=URL.createObjectURL(new Blob([C.csv(rows)],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="literature-catalogue.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false;status();say("CSV download requested for accepted records. Verify the downloaded file; no repository or disk write is confirmed.");};
+ $("export").onclick=()=>{if(!loaded||operationBusy||pageMode==="edit")return;const exportedRevision=revision;const errors=rows.flatMap(r=>C.check(r,rows.filter(x=>x!==r)).errors.map(e=>r.bib_key+": "+e));if(errors.length){say("Cannot export:\n"+errors.slice(0,20).join("\n"),"error");return;}if(workspace?.pending().length&&!confirm("Export accepted records only? Unapplied workspace drafts are excluded."))return;if(!rows.length&&!confirm("Export a header-only CSV? Do not use it to replace the existing bibliography."))return;const url=URL.createObjectURL(new Blob([C.csv(rows)],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="literature-catalogue.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);syncState(state.markExportRequested(exportedRevision));status();say("CSV download requested for accepted records. Verify the downloaded file; no repository or disk write is confirmed.");};
 
  function sessionControls(){
   for(const id of ["open","newCatalogue","add","lookup","bib","pasteBib","importCsv","pasteCsv"])$(id).disabled=operationBusy||pageMode==="edit"||(pageMode==="view"&&!!workspace?.pending().length);
   for(const id of ["importCsv","pasteCsv"])$(id).disabled=!canImportCsv();
-  $("export").disabled=operationBusy||pageMode==="edit";
+  $("export").disabled=!loaded||operationBusy||pageMode==="edit";
   const exportDisabled=operationBusy||pageMode!=="list"||!filtered().length;
   for(const format of ["bib","csv","json"])$("exportFiltered-"+format).disabled=exportDisabled;
   $("exportListBib").disabled=exportDisabled;
@@ -111,6 +148,7 @@
  function paperText(value,placeholder){return el("p",value||placeholder,value?"reading-text":"reading-text missing");}
  function infoList(r,keys){const dl=el("dl",undefined,"metadata-list");for(const k of keys){if(!r[k])continue;dl.append(el("dt",fieldLabel(k)),el("dd",r[k]));}return dl;}
  function viewPaper(r,queue=paperQueue){
+  if(operationBusy||!rows.includes(r))return;
   if(pageMode==="view"&&!guardWorkspace())return;
   workspace=null;
   currentPaper=r;paperQueue=queue.length?queue.filter(x=>rows.includes(x)):[r];if(!paperQueue.includes(r))paperQueue.push(r);
@@ -131,7 +169,7 @@
    if(pageMode!=="view"||currentPaper!==r||!rows.includes(r)||r[field]!==expected)return {error:"Record changed; reopen it before applying."};
    const next={...r,[field]:value},errors=C.check(next,rows.filter(x=>x!==r)).errors;
    if(errors.length)return {error:errors.join("; ")};
-   r[field]=value;revision++;dirty=true;loaded=true;status();updateSource();refreshPdf();say("Applied to session — export CSV to keep changes");return {message:"Applied to session — export CSV to keep changes"};
+   const previous=r,index=rows.indexOf(previous);commitRows(rows.map(x=>x===previous?next:x));r=rows[index];currentPaper=r;paperQueue=paperQueue.map(x=>x===previous?r:x);status();updateSource();refreshPdf();say("Applied to session — export CSV to keep changes");return {message:"Applied to session — export CSV to keep changes"};
   },()=>{sessionControls();pdfEdit.disabled=operationBusy;});
   fulltextPanel.append(workspace.sections.fulltext_url);
   main.append(abstractPanel,workspace.sections.notes,workspace.sections.concepts,workspace.sections.basis);
@@ -146,7 +184,7 @@
 
  function fieldLabel(k){return ({bib_key:"BibTeX key",entry_type:"BibTeX entry type",publication_type:"Publication type",extra_bib_fields:"Extra BibTeX fields (JSON)",note:"Citation note",notes:"Research notes",basis:"Evidence basis",publication_tags:"Publication tags",fulltext_url:"Full-text URL",category:"Reading priority",evidence:"Evidence level"})[k]||k;}
  const big=new Set(["title","author","abstract","notes","note","concepts","basis","extra_bib_fields","url"]);
- function edit(record,original=null,after=null,notice="",conflicts=[]){if(pageMode==="view"&&!guardWorkspace())return false;publicationTagEditor=null;abstractToken++;editing=original;editCallback=after;editingConflicts=conflicts;$("editTitle").textContent=original?"Edit "+original.bib_key:"Add publication";$("editErrors").textContent=notice;$("editErrors").className=notice?"notice":"";const host=$("editFields");host.replaceChildren();returnToImport=$("importDialog").open;if(returnToImport)$("importDialog").close();
+ function edit(record,original=null,after=null,notice="",conflicts=[]){if(operationBusy||(original&&!rows.includes(original)))return false;if(pageMode==="view"&&!guardWorkspace())return false;publicationTagEditor=null;abstractToken++;editing=original;editCallback=after;editingConflicts=conflicts;$("editTitle").textContent=original?"Edit "+original.bib_key:"Add publication";$("editErrors").textContent=notice;$("editErrors").className=notice?"notice":"";const host=$("editFields");host.replaceChildren();returnToImport=$("importDialog").open;if(returnToImport)$("importDialog").close();
  const groups=[["Publication",["title","author","abstract","year","journal","booktitle","doi","url","fulltext_url"]],["Scientific analysis",["k","c","p","concepts","publication_tags","category","evidence","basis","notes"]],["Citation metadata",C.fields.filter(k=>!["title","author","abstract","year","journal","booktitle","doi","url","fulltext_url","k","c","p","concepts","publication_tags","category","evidence","basis","notes"].includes(k))]];
  for(const [heading,keys] of groups){const group=el("section",undefined,"edit-section"),grid=el("div",undefined,"editor-grid");group.append(el("h3",heading),grid);host.append(group);for(const k of keys){const l=el("label",fieldLabel(k),big.has(k)||C.domains[k]?"wide":"");let n;
  if(k==="publication_tags"){publicationTagEditor=PublicationTags.selector(record[k],"edit-publication_tags");l.classList.add("wide");l.append(publicationTagEditor.root);grid.append(l);continue;}
@@ -191,7 +229,7 @@
  $("cancelEdit").onclick=$("cancelEditBottom").onclick=()=>{if(confirm("Discard unsaved form changes?"))closeEditor();};
  $("editForm").onsubmit=e=>{e.preventDefault();const r=C.blank();for(const k of C.fields){if(C.domains[k]){const chosen=C.domains[k].filter(v=>$("edit-"+k+"-"+v).checked);if(k==="p"){const p=$("edit-p-primary").value;if(!p&&chosen.length){$("editErrors").textContent="Choose a primary role before secondary roles.";$("editErrors").className="error";return;}r.p=[p,...chosen.filter(v=>v!==p)].filter(Boolean).join(";");}else r[k]=chosen.join(";");}else r[k]=$("edit-"+k).value;}
  const v=C.check(r,rows.filter(x=>x!==editing));if(v.errors.length){$("editErrors").textContent=v.errors.join("\n");$("editErrors").className="error";return;}if(v.warnings.length&&!confirm(v.warnings.join("\n")+"\n\nApply after review?"))return;if(editingConflicts.length&&!confirm("Conflicting citation values retained from the existing record: "+editingConflicts.join(", ")+". Confirm the merge after comparing the incoming source?"))return;
- if(editing){rows[rows.indexOf(editing)]=r;paperQueue=paperQueue.map(x=>x===editing?r:x);}else rows.push(r);const callback=editCallback,reopen=returnToImport;returnToImport=false;changed();viewPaper(r);say("Record applied to session — export CSV to keep changes.");if(callback)callback();if(reopen)$("importDialog").showModal();};
+ if(operationBusy||(editing&&!rows.includes(editing))){$("editErrors").textContent="Catalogue changed; reopen the editor.";return;}const old=editing,index=old?rows.indexOf(old):rows.length;commitRows(old?rows.map(x=>x===old?r:x):[...rows,r]);const accepted=rows[index];if(old)paperQueue=paperQueue.map(x=>x===old?accepted:x);const callback=editCallback,reopen=returnToImport;returnToImport=false;render();viewPaper(accepted);say("Record applied to session — export CSV to keep changes.");if(callback)callback();if(reopen)$("importDialog").showModal();};
 
  async function retrieveForEditor(){
   const field=$("edit-abstract"),doiField=$("edit-doi"),basis=$("edit-basis"),statusNode=$("abstractStatus"),trigger=$("retrieveAbstract");
@@ -328,8 +366,8 @@
    const result=C.applyImport(preview,rows,choices);
    if(!result.applied.length)throw Error("No changes selected.");
    // Single in-memory transaction; no persistent writes.
-   rows=result.rows;currentPaper=null;paperQueue=[];workspace=null;
-   $("csvPreviewDialog").close();displayPage("list");changed();
+   commitRows(result.rows,csvPreviewState.revision);currentPaper=null;paperQueue=[];workspace=null;
+   $("csvPreviewDialog").close();displayPage("list");
    say("Applied "+result.applied.length+" CSV records in memory. Export all CSV to keep changes.","notice");
   }catch(err){$("csvApplyStatus").textContent=err.message;$("csvApplyStatus").className="error";}
  };
@@ -342,7 +380,7 @@
   if($("pasteDialog").open)$("pasteDialog").close();
   $("importDialog").showModal();
  }
- $("bib").onclick=()=>$("bibFile").click();$("bibFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{previewBib(await f.text());}catch(err){say("BibTeX import: "+err.message,"error");}};
+ $("bib").onclick=()=>$("bibFile").click();$("bibFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const token=++bibInputToken,start=revision;try{const text=await f.text();if(token!==bibInputToken)return;state.requireRevision(start);if(operationBusy)throw Error("Another catalogue operation is in progress.");previewBib(text);}catch(err){if(token===bibInputToken)say("BibTeX import: "+err.message,"error");}};
  $("pasteBib").onclick=()=>{$("pasteStatus").textContent="";$("pasteDialog").showModal();$("pasteText").focus();};
  $("cancelPaste").onclick=()=>$("pasteDialog").close();
  $("pasteForm").onsubmit=e=>{e.preventDefault();try{previewBib($("pasteText").value);$("pasteText").value="";}catch(err){$("pasteStatus").textContent="BibTeX parse error: "+err.message;$("pasteStatus").className="error";}};
