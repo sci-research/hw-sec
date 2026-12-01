@@ -8,8 +8,8 @@ Date: 2026-12-01. Source [HWArch4MTD/research@e764dfd](https://github.com/HWArch
 |---|---|---|
 | R1 Audit & Baseline | Complete static | Seven audit steps and consistency checks |
 | R2 Repository Bootstrap | Complete — [bootstrap acceptance](bootstrap-acceptance.md) | Layout, package/lockfile, CI skeleton, dependency install, licenses and security checks |
-| R3 Baseline Migration | R3.1–R3.5 accepted; R3.6 build/unit 94 tests passed; [R3.7 integrity review complete, browser gate pending](baseline-regression-acceptance.md); license/security/deployment gates remain | Pinned source core and UI contracts, synthetic fixtures outside dist, source unit tests; exclude default data/server writes |
-| R4 In-memory Catalogue Lifecycle & CSV I/O | Planned | Remove residual default controls/requests, session revision/drafts/dirty guards; L01–L07, W04–W05, I08, X05 |
+| R3 Baseline Migration | Complete — [106/106 baseline tests accepted](baseline-regression-acceptance.md); license/security/deployment gates remain | Pinned source core and UI contracts, synthetic fixtures outside dist, source unit tests; exclude default data/server writes |
+| R4 In-memory Catalogue Lifecycle & CSV I/O | Next | Remove residual default controls/requests, session revision/drafts/dirty guards; L01–L07, W04–W05, I08, X05 |
 | R5 DESIGN.md Foundation | Planned | Google DESIGN.md spec, tokens, components, accessibility, lint |
 | R6 Publications UI | Planned | P01–P07 and import/export entry points |
 | R7 Paper Workspace UI | Planned | W01–W06, N01–N06, C01–C05 |
