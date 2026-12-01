@@ -1,0 +1,6 @@
+{
+  "app": [
+    "index.html"
+  ],
+  "note": "Explicit source allowlist. R3 adds migrated app modules; never add catalogue or fixtures."
+}
