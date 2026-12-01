@@ -26,7 +26,7 @@ Root .gitignore excludes generated artifacts, environment files and research dat
 | Task | Status |
 |---|---|
 | R2.1 Project Directory Structure | Complete scaffold |
-| R2.2 Package & Dependency Configuration | Next |
+| R2.2 Package & Dependency Configuration | Partial — [manifest committed; lockfile/install blocked](dependency-configuration.md) |
 | R2.3 Reproducible Static Build System | Pending |
 | R2.4 Test Infrastructure | Pending |
 | R2.5 GitHub Actions CI Foundation | Pending |
