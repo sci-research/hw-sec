@@ -44,8 +44,15 @@ jobs:
           cmp "$RUNNER_TEMP/first-manifest.json" dist/build-manifest.json
           test ! -e dist/ci-exclusion-probe.csv
           rm src/ci-exclusion-probe.csv
-      - name: Unit and golden infrastructure tests
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, development oracle only
+        with:
+          python-version: '3.12.12'
+      - name: Install development-only validator oracle
+        run: python3 -m pip install -r tests/oracle/requirements.txt
+      - name: Unit and golden tests
         run: npm run test:unit
+      - name: Independent Python validator oracle
+        run: npm run test:oracle
       - name: Upload verified manifest
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
