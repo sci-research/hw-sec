@@ -31,3 +31,6 @@ Advance explicit application allowlist in this step because replacing the entry 
 - CI [run 46690336684](https://github.com/sci-research/hw-sec/actions/runs/46690336684), head 13548384f1337ec96db6575e43d2b171fb2b3d90. Pending at initial observation. Record actual logs before claiming runtime success. No app deployment authorized, source unchanged.
 
 Next R3.6 static asset integration/closure and E2E smoke after runner verification.
+
+## R3.5 final runner acceptance
+Run 46690336684 completed SUCCESS, 3/3 jobs. Job 142797848033 logs: 92 allowlisted assets verified twice, 77 Node tests passed (0 failed), 14 Python oracle tests OK. Job 142797847665 logs: 8 Chromium tests passed (6.1s). All 99 defined tests passed. R3.5 baseline UI integration accepted, not full application parity or release approval. Existing automatic Pages run 46690540439 succeeded separately; publishing source/configuration remains unverified and was not changed by this task.
