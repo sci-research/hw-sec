@@ -28,6 +28,6 @@ Root .gitignore excludes generated artifacts, environment files and research dat
 | R2.1 Project Directory Structure | Complete scaffold |
 | R2.2 Package & Dependency Configuration | Complete — genuine lockfile and npm ci verified; [security/license gates remain](dependency-configuration.md) |
 | R2.3 Reproducible Static Build System | Complete scaffold — [runner evidence](static-build.md) |
-| R2.4 Test Infrastructure | Next |
+| R2.4 Test Infrastructure | Partial — [infrastructure committed; runner verification in progress](test-infrastructure.md) |
 | R2.5 GitHub Actions CI Foundation | Pending |
 | R2.6 Repository Bootstrap Acceptance | Pending |
