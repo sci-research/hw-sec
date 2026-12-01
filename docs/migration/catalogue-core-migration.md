@@ -26,4 +26,4 @@ The core preserves 37-field schema, CSV/BibTeX, matching and non-destructive mer
 - Run locally: npm ci --ignore-scripts; python3 -m pip install -r tests/oracle/requirements.txt (prefer virtual environment); npm run build; npm run test:unit; npm run test:oracle.
 
 ## Runner evidence
-[Framework CI run 46685787050](https://github.com/sci-research/hw-sec/actions/runs/46685787050), head 647ce5dd73fd9ea27656abc640927ed58aebe1ed. Pending at initial observation. Do not mark R3.2 accepted until required tests have passed. Audit findings from R2 remain release blockers. No application deployment, no real research catalogue, no new static assets.
+Initial run 46685787050 was superseded by test README update (concurrency cancellation). [Framework CI run 46685923589](https://github.com/sci-research/hw-sec/actions/runs/46685923589), head ac6b72283c3a20ed9f420f44bf6c0ab0b084ad93, pending at latest check. Do not mark R3.2 accepted until required tests have passed. Audit findings from R2 remain release blockers. No application deployment, no real research catalogue, no new static assets.
