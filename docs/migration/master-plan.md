@@ -1,13 +1,13 @@
 # Literature Tool Migration — Master Plan
 
-Date: 2026-12-01. Source [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c), read-only. Target sci-research/hw-sec. R1 specification acceptance; R2 next.
+Date: 2026-12-01. Source [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c), read-only. Target sci-research/hw-sec. R1 specification accepted; R2 in progress. See [bootstrap tracker](repository-bootstrap.md).
 
 [ADR-001](adr-001-csv-only-framework.md) and [parity matrix](functional-parity-matrix.md) govern all implementation. No default/demo CSV, no private corpus, no backend or catalogue browser persistence. User-managed CSV only. Preserve all non-storage features and scientific calculations; redesign presentation under DESIGN.md.
 
 | Phase | Status | Deliverable / gate |
 |---|---|---|
 | R1 Audit & Baseline | Complete static | Seven audit steps and consistency checks |
-| R2 Repository Bootstrap | Next | Layout, package/lockfile, CI skeleton, dependency install, licenses and security checks |
+| R2 Repository Bootstrap | In progress — R2.1 complete | Layout, package/lockfile, CI skeleton, dependency install, licenses and security checks |
 | R3 Baseline Migration | Planned | Pinned source core and UI contracts, synthetic fixtures outside dist, source unit tests; exclude default data/server writes |
 | R4 In-memory Catalogue Lifecycle & CSV I/O | Planned | Remove residual default controls/requests, session revision/drafts/dirty guards; L01–L07, W04–W05, I08, X05 |
 | R5 DESIGN.md Foundation | Planned | Google DESIGN.md spec, tokens, components, accessibility, lint |
