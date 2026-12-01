@@ -2,6 +2,7 @@
   "app": [
     "index.html",
     "core/catalogue-core.js",
+    "core/catalogue-state.js",
     "core/publication-tags.js",
     "publications/manager.js",
     "workspace/paper-workspace.js",
