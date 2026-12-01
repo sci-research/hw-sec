@@ -2,7 +2,7 @@
 
 Data-independent browser framework for scientific literature management, structured research notes and research analytics.
 
-**Status:** application baseline integrated. R3.7 regression acceptance pending final browser verification. Current Pages site publishes documentation through Jekyll, not the application build. Public application deployment is not yet approved.
+**Status:** application baseline integrated. R3 baseline accepted (106/106 tests passed). Current Pages site publishes documentation through Jekyll, not the application build. Public application deployment is not yet approved.
 
 Open user-selected CSV, edit/import, analyze and export updated catalogue. No default dataset or persistent browser/server database. Keep your own CSV backups; closing or reloading loses unexported changes.
 
@@ -26,4 +26,4 @@ npm run preview
 
 Open http://127.0.0.1:8080/hw-sec/ with synthetic CSV only until dependency remediation. Pages deployment uses `.github/workflows/pages.yml` (manual, release approval + security audit + regression required). Select GitHub Actions as the Pages source, not branch/Jekyll. Do not publish repository root or raw src/; only verified dist/.
 
-Source baseline: [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Next: finish R3.7 browser acceptance, then R4 session lifecycle.
+Source baseline: [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Next: R4 session lifecycle; resolve security/license gates before publishing the application.
