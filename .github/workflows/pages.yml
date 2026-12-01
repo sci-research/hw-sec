@@ -1,5 +1,8 @@
 name: Deploy verified framework to Pages
 on:
+  push:
+    branches: [main]
+    paths: ['docs/migration/pages-preview-approval.md']
   workflow_dispatch:
     inputs:
       release_approved:
@@ -14,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && inputs.release_approved == true
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.release_approved == true)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -34,6 +37,14 @@ jobs:
           git diff --exit-code -- package.json package-lock.json
       - name: Security release gate
         run: npm audit --audit-level=low
+      - name: Record deployment scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test -f docs/migration/pages-preview-approval.md
+            echo 'User-requested baseline development preview; not final release acceptance.'
+          else
+            echo 'Manually approved release.'
+          fi
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12.16'
@@ -50,7 +61,7 @@ jobs:
           path: dist/
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && inputs.release_approved == true
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.release_approved == true)
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -62,3 +73,49 @@ jobs:
       - name: Deploy only verified static artifact
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: '.nvmrc'
+      - name: Verify deployed homepage and manifest assets
+        run: |
+          node --input-type=module <<'JS'
+          import {createHash} from "node:crypto";
+          import {readFileSync} from "node:fs";
+          const base=new URL("https://sci-research.github.io/hw-sec/");
+          const sha=b=>createHash("sha256").update(b).digest("hex");
+          const expected=sha(readFileSync("package-lock.json"));
+          const get=async p=>{
+            const url=new URL(p,base);url.searchParams.set("verification",process.env.GITHUB_RUN_ID);
+            const r=await fetch(url,{signal:AbortSignal.timeout(15000),cache:"no-store"});
+            if(!r.ok)throw Error(p+": HTTP "+r.status);
+            return Buffer.from(await r.arrayBuffer());
+          };
+          let manifest;
+          for(let i=0;i<12;i++){
+            try {
+              manifest=JSON.parse(await get("build-manifest.json"));
+              if(manifest.lockSha256!==expected)throw Error("Old lockfile manifest");
+              break;
+            }catch(e){manifest=null;if(i===11)throw e;await new Promise(r=>setTimeout(r,5000));}
+          }
+          const home=(await get("")).toString("utf8");
+          if(!home.includes("Scientific Literature Manager")||!home.includes('id="csvFile"')||!home.includes('id="analyticsTab"'))throw Error("Application homepage not served");
+          for(const f of manifest.files){
+            // Standard Pages artifact action excludes hidden files, including .nojekyll.
+            if(f.path===".nojekyll")continue;
+            if(!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(f.path)||f.path.split("/").some(x=>x==="."||x===".."))throw Error("Unsafe manifest path");
+            const b=await get(f.path);
+            if(b.length!==f.bytes||sha(b)!==f.sha256)throw Error("Live asset mismatch "+f.path);
+          }
+          console.log("Live application homepage verified; "+manifest.files.filter(f=>f.path!==".nojekyll").length+" published assets match manifest.");
+          JS
