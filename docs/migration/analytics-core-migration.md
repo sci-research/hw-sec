@@ -27,3 +27,6 @@ Floating comparison absolute tolerance 1e-9, exact keys/counts, null distinct fr
 
 ## Acceptance status
 Core target hash verified. 14 source tests and eight golden tests committed. Combined expected suites: 55 Node tests (33 prior + 22 analytics), 14 Python oracle, 2 Chromium scaffold E2E, 71 total. Existing R3.2 CI run 46685923589 was still pending when this step began, then cancelled by concurrency on new code pushes. No R3.2 acceptance claimed yet. Consolidated run [46686496960](https://github.com/sci-research/hw-sec/actions/runs/46686496960), head 5db9ba7a4477e719b862879846804d8ee0c34a78, pending at initial check. Require actual test evidence before acceptance of R3.2/R3.3. Known security, license and Pages publishing gates remain; no actual deployment. Next R3.4 after verification.
+
+## Subsequent runner evidence
+Combined R3.2–R3.4 [run 46687640538](https://github.com/sci-research/hw-sec/actions/runs/46687640538), job 142785989080: Python 3.12.16 setup and oracle installation succeeded, 73 Node tests passed (0 failed), including all Catalogue, Analytics source/golden, structured notes, tag and workspace unit tests; 14 Python oracle tests passed (0.438s). Actual unit/algorithm and independent validator gates for R3.2/R3.3 accepted. Browser harness job still in progress at this check; full UI/functional parity not claimed.
