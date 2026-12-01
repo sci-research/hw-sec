@@ -23,3 +23,6 @@ All inputs synthetic; no live DOI lookups or private data. Prior 8 browser tests
 
 ## Runner and release gates
 Combined [run 46691545859](https://github.com/sci-research/hw-sec/actions/runs/46691545859), head bb08e1378c6259e85e73e352038a3015c4e5a51a; initial observation pending. Record actual completed evidence before closing R3.6. Existing separate Pages build/deployment workflow succeeded at R3.5 commit 2dde52f (run 46690540439), and continues to trigger on pushes. This is a real hosting configuration risk, not approved release evidence. Publishing source unverified, no Pages settings changed. Confirm hosting configuration before approved deployment; security audit findings and full license/redistribution review remain open. Use trusted synthetic data only until dependency remediation. Next R3.7 baseline regression acceptance after verification.
+
+## Final acceptance
+Final evidence: run 46691545859 completed SUCCESS (3/3 jobs); browser job 142800229335 confirms 12/12 tests passed in 10.8s, including all four new smoke tests. Combined 80 Node + 14 Python + 12 Chromium = 106/106 PASS. R3.6 and R3.7 accepted at baseline scope. Not release approval.
