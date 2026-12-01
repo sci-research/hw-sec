@@ -39,7 +39,9 @@ test("R4.1 accepted snapshots are deeply frozen and isolated from caller inputs"
   assert.equal(v.rows[0].title,fixture.rows[0].title);assert.equal(s.snapshot().count,3);
   for(const x of [v,v.rows,v.rows[0],v.source,v.checkpoint])assert.ok(Object.isFrozen(x));
   assert.throws(()=>{v.rows[0].title="Mutated";},TypeError);
-  assert.throws(()=>{v.rows.pop();},TypeError);
+  // Array.prototype.pop throws in the VM realm; check error name and unchanged state.
+  assert.throws(()=>{v.rows.pop();}, {name:"TypeError"});
+  assert.deepEqual(plain(s.snapshot().rows),fixture.rows);
 });
 test("R4.1 accepted edit changes revision once and preserves unchanged record identity",()=>{
   const s=create(),v=open(s);
