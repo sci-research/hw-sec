@@ -8,7 +8,7 @@ Date: 2026-12-01. Source [HWArch4MTD/research@e764dfd](https://github.com/HWArch
 |---|---|---|
 | R1 Audit & Baseline | Complete static | Seven audit steps and consistency checks |
 | R2 Repository Bootstrap | Complete — [bootstrap acceptance](bootstrap-acceptance.md) | Layout, package/lockfile, CI skeleton, dependency install, licenses and security checks |
-| R3 Baseline Migration | R3.2–R3.4 implemented — [Catalogue](catalogue-core-migration.md), [Analytics](analytics-core-migration.md), [Workspace](workspace-migration.md); Python runner pin corrected, combined CI acceptance pending; license/deployment gates remain | Pinned source core and UI contracts, synthetic fixtures outside dist, source unit tests; exclude default data/server writes |
+| R3 Baseline Migration | R3.2/R3.3 unit and golden gates accepted; R3.4 [Workspace](workspace-migration.md) implemented — 73 Node + 14 Python tests passed; browser harness acceptance pending; license/deployment gates remain | Pinned source core and UI contracts, synthetic fixtures outside dist, source unit tests; exclude default data/server writes |
 | R4 In-memory Catalogue Lifecycle & CSV I/O | Planned | Remove residual default controls/requests, session revision/drafts/dirty guards; L01–L07, W04–W05, I08, X05 |
 | R5 DESIGN.md Foundation | Planned | Google DESIGN.md spec, tokens, components, accessibility, lint |
 | R6 Publications UI | Planned | P01–P07 and import/export entry points |
