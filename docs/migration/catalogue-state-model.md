@@ -35,3 +35,6 @@ R4.1 model; R4.2 full Open/New and async read; R4.3 accepted edits/removal/impor
 
 ## Initial runner result
 Run 46695937469, job 142815961657: 92/93 Node tests passed. One immutable array test assertion failed because TypeError originated in the separate VM realm (same error name, different prototype); actual mutation was rejected. Fixed test assertion to check error name and unchanged records in commit 460a4a47cd51c2f8bfbc7ef74873b33caa3d573e. Model unchanged. Full CI rerun required; no acceptance until actual evidence.
+
+## Final R4.1 acceptance
+[Run 46696264101](https://github.com/sci-research/hw-sec/actions/runs/46696264101) SUCCESS. Unit job 142817000408: 93/93 Node, 14/14 Python oracle (0.542s). Browser job 142817001224: 12/12 Chromium (10.0s). All 119 tests passed, R4.1 accepted. R4.2 links model into manager and adapts all accepted-state mutation entry points to avoid dual ownership; detailed edit/draft/export acceptance remains in R4.3–R4.5.
