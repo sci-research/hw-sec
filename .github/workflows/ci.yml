@@ -46,7 +46,7 @@ jobs:
           rm src/ci-exclusion-probe.csv
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, development oracle only
         with:
-          python-version: '3.12.12'
+          python-version: '3.12.16'
       - name: Install development-only validator oracle
         run: python3 -m pip install -r tests/oracle/requirements.txt
       - name: Unit and golden tests
