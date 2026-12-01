@@ -1,0 +1,5 @@
+# User-requested baseline preview deployment
+
+2026-12-01. User requested R3.8a security remediation followed by actual application deployment to the homepage, and confirmed Pages Source = GitHub Actions. This commit explicitly triggers a one-time development preview via the dist-only Pages workflow; routine pushes do not deploy. It does not approve final production release or assert an application open-source license. Source publication is requested by the user; independent ownership/redistribution clearance and complete bundled-component license review remain final release tasks.
+
+Candidate run [46694528607](https://github.com/sci-research/hw-sec/actions/runs/46694528607): zero npm audit findings, 80 Node + 14 Python + 12 Chromium tests passed. Direct runtime licenses: Tabler Core, Tabler Icons, KaTeX, Markdown-it MIT; ECharts Apache-2.0. All five LICENSE files and ECharts NOTICE included. Publish only verified dist, never source root, test fixtures, or research data. Re-run security audit and full regression before deploying; verify live homepage and manifest assets after deployment.
