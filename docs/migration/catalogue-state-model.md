@@ -32,3 +32,6 @@ Dirty means accepted changes since the open/new baseline or last full export req
 
 ## R4 sequence
 R4.1 model; R4.2 full Open/New and async read; R4.3 accepted edits/removal/import and revision integration; R4.4 partial apply and independent drafts; R4.5 export/checkpoint; R4.6 navigation/conflict; R4.7 lifecycle E2E and regression; R4.8 acceptance. No redesign or changes to scientific algorithms.
+
+## Initial runner result
+Run 46695937469, job 142815961657: 92/93 Node tests passed. One immutable array test assertion failed because TypeError originated in the separate VM realm (same error name, different prototype); actual mutation was rejected. Fixed test assertion to check error name and unchanged records in commit 460a4a47cd51c2f8bfbc7ef74873b33caa3d573e. Model unchanged. Full CI rerun required; no acceptance until actual evidence.
