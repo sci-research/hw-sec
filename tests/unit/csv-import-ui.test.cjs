@@ -18,7 +18,7 @@ test("CSV preview and explicit apply share engine without persistence",()=>{
  assert.ok(code.includes("C.applyImport(preview,rows,choices)"));
  assert.ok(!code.includes("fetch("));
  assert.ok(!code.includes("innerHTML"));
- assert.ok(code.includes("rows=result.rows"));assert.ok(code.includes("csvPreviewState.revision!==revision"));assert.ok(code.includes('action:"skip"'));assert.ok(!code.includes("defaultTag="));assert.ok(!code.includes("diskRows="));
+ assert.ok(code.includes("commitRows(result.rows,csvPreviewState.revision)"));assert.ok(code.includes("csvPreviewState.revision!==revision"));assert.ok(code.includes('action:"skip"'));assert.ok(!code.includes("defaultTag="));assert.ok(!code.includes("diskRows="));
  new Function(js);
 });
 
