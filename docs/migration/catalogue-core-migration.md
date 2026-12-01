@@ -27,3 +27,6 @@ The core preserves 37-field schema, CSV/BibTeX, matching and non-destructive mer
 
 ## Runner evidence
 Initial run 46685787050 was superseded by test README update (concurrency cancellation). [Framework CI run 46685923589](https://github.com/sci-research/hw-sec/actions/runs/46685923589), head ac6b72283c3a20ed9f420f44bf6c0ab0b084ad93, pending at latest check. Do not mark R3.2 accepted until required tests have passed. Audit findings from R2 remain release blockers. No application deployment, no real research catalogue, no new static assets.
+
+## Subsequent runner evidence
+Combined R3.2–R3.4 [run 46687640538](https://github.com/sci-research/hw-sec/actions/runs/46687640538), job 142785989080: Python 3.12.16 setup and oracle installation succeeded, 73 Node tests passed (0 failed), including all Catalogue, Analytics source/golden, structured notes, tag and workspace unit tests; 14 Python oracle tests passed (0.438s). Actual unit/algorithm and independent validator gates for R3.2/R3.3 accepted. Browser harness job still in progress at this check; full UI/functional parity not claimed.
