@@ -1,0 +1,121 @@
+name: Framework CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: framework-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-unit:
+    name: Static build and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, Node 24
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Verify locked toolchain and install
+        run: |
+          test "$(node -v)" = "v$(node -p 'require("./package.json").engines.node')"
+          test "$(npm -v)" = "$(node -p 'require("./package.json").engines.npm')"
+          npm ci --ignore-scripts --no-audit --no-fund
+          git diff --exit-code -- package.json package-lock.json
+      - name: Build and verify deterministic artifact
+        run: |
+          npm run build
+          npm run verify:build
+          cp dist/build-manifest.json "$RUNNER_TEMP/first-manifest.json"
+          printf 'synthetic exclusion probe\n' > src/ci-exclusion-probe.csv
+          npm run build
+          npm run verify:build
+          cmp "$RUNNER_TEMP/first-manifest.json" dist/build-manifest.json
+          test ! -e dist/ci-exclusion-probe.csv
+          rm src/ci-exclusion-probe.csv
+      - name: Unit and golden infrastructure tests
+        run: npm run test:unit
+      - name: Upload verified manifest
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: static-build-manifest
+          path: dist/build-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+  browser:
+    name: Chromium browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: |
+          test "$(node -v)" = "v$(node -p 'require("./package.json").engines.node')"
+          test "$(npm -v)" = "$(node -p 'require("./package.json").engines.npm')"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build and verify artifact
+        run: |
+          npm run build
+          npm run verify:build
+      - name: Install pinned Playwright Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Playwright browser tests
+        run: npm run test:e2e
+      - name: Upload synthetic test report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: chromium-test-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+  security-report:
+    name: Dependency security report (not release approval)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+      - name: Report locked dependency audit
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit-report.json
+          code=$?
+          set -e
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            const a=JSON.parse(readFileSync("npm-audit-report.json","utf8"));
+            if(a.error||!a.metadata?.vulnerabilities) throw Error("Audit report unavailable");
+            console.log(JSON.stringify(a.metadata.vulnerabilities));
+            if(a.metadata.vulnerabilities.total>0) console.log("::warning::Known dependency findings remain a release blocker; this is a report-only compatibility baseline check.");
+          '
+          echo "npm audit exit code: $code"
+          test "$code" -le 1
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: npm-audit-report
+          path: npm-audit-report.json
+          if-no-files-found: error
+          retention-days: 7
