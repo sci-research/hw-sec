@@ -16,8 +16,8 @@ Date: 2026-12-01. Reviewed main 34cead18b27851d9e1c7de5e343d17e97e44e639 (tree 1
 | R3.3 Analytics Core | PASS hash, 14 original + 8 golden |
 | R3.4 Workspace Notes Tags | PASS prior module/browser harness and current unit |
 | R3.5 Publications UI | PASS prior integrated 99 tests |
-| R3.6 static asset closure | PASS build/unit; new browser smoke pending |
-| R3.7 baseline regression | PARTIAL; cannot close until Chromium smoke success |
+| R3.6 static asset closure | PASS build, unit and browser smoke |
+| R3.7 baseline regression | PASS baseline; release gates remain |
 
 73 requirements (59 preserve, 12 adapt, 2 remove) and 60 acceptance scenarios remain normative. Baseline acceptance is not full scenario acceptance; no new test execution in R3.7. Review evidence per requirement and run remaining scenarios in R4–R10.
 
@@ -27,3 +27,7 @@ Date: 2026-12-01. Reviewed main 34cead18b27851d9e1c7de5e343d17e97e44e639 (tree 1
 - R5–R10 design, complete application parity and cross-browser/performance, R11 hosting/provider verification, R12 release acceptance.
  
 Next: finish R3.6 browser gate and record R3.7 final decision before R4. No changes to application or source repository in this review.
+
+## Final acceptance and Pages diagnosis
+Final evidence: run 46691545859 completed SUCCESS (3/3 jobs); browser job 142800229335 confirms 12/12 tests passed in 10.8s, including all four new smoke tests. Combined 80 Node + 14 Python + 12 Chromium = 106/106 PASS. R3.6 and R3.7 accepted at baseline scope. Not release approval.
+Existing Pages run 46692275453 builds with Jekyll, serving repository README rather than npm dist. Connector cannot read/change Pages admin settings. Manual `.github/workflows/pages.yml` prepared at 76dbcb84f0c60e7e7e385c77d94c231944aed80b; requires explicit release approval, successful npm audit (low or higher blocks), full regression and verified dist. No actual application deployment performed. Owner must choose GitHub Actions as Pages source; current audit fails and publication remains blocked until remediation and license clearance. R4 next. Recommend moving dependency remediation and Pages preparation ahead of public preview.
