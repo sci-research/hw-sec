@@ -1,5 +1,7 @@
 # LTM-R1.4 — Storage & Data Schema Audit
 
+> **Superseded target architecture:** Sections 5–7 contain the superseded persistent-storage proposal and tests. Preserve schema and source observations; implement CSV-only lifecycle, in-memory partial apply and revised parity tests. No IndexedDB, generation, quota, cross-tab or reload persistence. See [ADR-001](adr-001-csv-only-framework.md), [master plan](master-plan.md) and [functional parity matrix](functional-parity-matrix.md).
+
 Audit date: 2026-12-01. Immutable source [e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Related: [inventory](source-inventory.md), [features](functional-inventory.md), [runtime](dependency-runtime-audit.md).
 
 Status: static schema/storage audit complete; proposed IndexedDB contract for R4, not an implementation. No source changes or private corpus copied to target. Aggregate data only. No full validator/test execution.
