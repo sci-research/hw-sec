@@ -1,5 +1,7 @@
 # LTM-R1.1 — Complete Source Code Inventory
 
+> **Superseded target architecture:** Source observations below are historical. R4 is now in-memory lifecycle and R9 CSV interoperability; no IndexedDB, default/demo CSV or corpus migration. See [ADR-001](adr-001-csv-only-framework.md), [master plan](master-plan.md) and [functional parity matrix](functional-parity-matrix.md).
+
 Audit: 2026-12-01. Source: [HWArch4MTD/research@e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). Commit: `e764dfd51c0f79a0eac2edf5e70caef7e0a9189c`; tree: `4e0ad7618bd895a3afcfa97f371fd126c3a77b13`. Recursive Git tree response not truncated (870 entries). Source read-only. Target: sci-research/hw-sec, private and empty before this commit. This is an inventory baseline, not a migration or test execution.
 
 ## Scope and disposition
