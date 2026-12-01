@@ -30,4 +30,4 @@ npm test builds/verifies dist then runs test:unit and test:e2e. Separate command
 - CI action v4 deprecation warnings are R2.5 follow-up.
 
 ## Runner evidence
-[Run 46681559132](https://github.com/sci-research/hw-sec/actions/runs/46681559132), head 706bf53e5d459cb32ea3d47a567031f6f8b4fcc8. Locked installation verified; browser installation/tests in progress at initial observation. Do not claim runtime PASS until completed runner evidence is checked.
+[Run 46681559132](https://github.com/sci-research/hw-sec/actions/runs/46681559132), head 706bf53e5d459cb32ea3d47a567031f6f8b4fcc8. Completed SUCCESS. Locked installation, Chromium install, 79-asset build/verify, six Node unit tests (6 pass, 0 fail), two Chromium scaffold tests (2 pass, 3.3 seconds), and synthetic report upload verified from job logs. R2.4 accepted at infrastructure scope; no application parity claim.
