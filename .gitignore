@@ -1,0 +1,37 @@
+# Generated dependencies and build output
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.cache/
+*.log
+
+# Local environment and research data
+.env
+.env.*
+!.env.example
+*.csv
+*.bib
+*.pdf
+*.local.yaml
+*.local.yml
+*.local.json
+local/
+data/
+# Only synthetic CSV/BibTeX fixtures may be tracked in tests.
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.bib
+
+# Python development tooling
+__pycache__/
+*.py[cod]
+.venv/
+.phd-venv/
+.pytest_cache/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
