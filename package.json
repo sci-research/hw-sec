@@ -23,8 +23,9 @@
     "build": "node scripts/build.mjs",
     "verify:build": "node scripts/verify-build.mjs",
     "preview": "node scripts/preview.mjs",
-    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs tests/unit/*.test.cjs",
     "test:e2e": "playwright test",
-    "test": "npm run build && npm run verify:build && npm run test:unit && npm run test:e2e"
+    "test": "npm run build && npm run verify:build && npm run test:unit && npm run test:oracle && npm run test:e2e",
+    "test:oracle": "python3 -m unittest discover -s tests/oracle -p 'test_*.py'"
   }
 }
