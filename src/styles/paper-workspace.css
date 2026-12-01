@@ -1,0 +1,26 @@
+
+.workspace-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.workspace-heading h3{margin-bottom:10px}
+.workspace-status{font-size:12px;color:#52647a;overflow-wrap:anywhere;max-width:100%}
+.workspace-status.notice{color:#7b5112}.workspace-status.error{color:#9f2424}
+.workspace-section textarea{font-size:15px;line-height:1.65;padding:12px;min-height:110px}
+.workspace-help{font-size:12px;color:#52647a;margin:8px 0}
+.workspace-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
+.workspace-actions button{font-size:13px}
+.workspace-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.workspace-chip{display:inline-flex;align-items:center;gap:7px;background:#edf4fa;border:1px solid #d6e3f0;padding:4px 8px;border-radius:6px;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.workspace-chip button{padding:0 5px;border:0;background:transparent;color:#52647a;font-size:17px;line-height:1.2}
+.workspace-concept-add{display:flex;gap:8px;align-items:center}
+.workspace-concept-add input{flex:1}
+.workspace-section .publication-tag-option{overflow-wrap:anywhere}
+
+.workspace-section .workspace-section,.paper-section > div > .workspace-section{padding:0;border:0;box-shadow:none;margin:0 0 12px}.workspace-section select{width:100%;min-height:36px}
+
+/* Full-text actions share the paper header and preserve independent drafts. */
+.paper-actions .fulltext-open{display:inline-flex;align-items:center;border:1px solid #b9cde0;border-radius:6px;padding:7px 12px;line-height:1.4;font-size:14px;background:#f4f8fc}
+.paper-actions .fulltext-open[aria-disabled="true"]{color:#778496;border-color:#d6dfe8;background:#f4f5f7;cursor:not-allowed;pointer-events:none}
+.paper-actions .fulltext-edit{font-size:13px;padding:7px 10px}
+.fulltext-panel[hidden]{display:none!important}.fulltext-panel{margin-top:12px}.fulltext-panel .workspace-section{margin:0;padding:12px 16px;border:1px solid #d6dfe8;border-radius:8px;box-shadow:none;background:#f8fafc}.fulltext-panel input{width:100%;box-sizing:border-box;min-height:36px}
+
+/* Structured Markdown notes */
+.notes-section{border:1px solid #d6dfe8;border-radius:7px;margin:10px 0;padding:10px 12px}.notes-section summary{cursor:pointer;font-weight:650;color:#173450}.notes-section-body{padding-top:10px}.notes-markdown{overflow-wrap:anywhere;line-height:1.65}.notes-markdown pre,.notes-import-sections pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:10px;border-radius:5px}.notes-markdown table{display:block;overflow:auto}.notes-markdown td:first-child{min-width:0}.notes-markdown blockquote{border-left:3px solid #94a3b8;padding-left:12px;margin-left:0}.notes-plain{white-space:pre-wrap}.notes-markdown .katex-display{overflow:auto}.notes-section textarea{font-family:ui-monospace,monospace}.notes-import-sections pre{font-size:12px;margin:4px 0 12px}
