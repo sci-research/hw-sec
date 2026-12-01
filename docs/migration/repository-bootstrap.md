@@ -30,4 +30,4 @@ Root .gitignore excludes generated artifacts, environment files and research dat
 | R2.3 Reproducible Static Build System | Complete scaffold — [runner evidence](static-build.md) |
 | R2.4 Test Infrastructure | Complete — [6 unit + 2 E2E passed](test-infrastructure.md) |
 | R2.5 GitHub Actions CI Foundation | Complete — [3/3 CI jobs successful](ci-foundation.md) |
-| R2.6 Repository Bootstrap Acceptance | Next |
+| R2.6 Repository Bootstrap Acceptance | Complete — [scaffold acceptance and remaining release gates](bootstrap-acceptance.md) |
