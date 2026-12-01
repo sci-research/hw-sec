@@ -1,0 +1,8 @@
+bib_key,entry_type,publication_type,author,title,year,journal,booktitle,doi,url,volume,number,pages,publisher,institution,organization,editor,edition,series,month,type,howpublished,eprint,archiveprefix,note,extra_bib_fields,k,c,p,concepts,category,notes,evidence,basis,abstract,publication_tags,fulltext_url
+"synthetic_a","article","journal","Synthetic Author A","Synthetic MTD example","2020","Synthetic Journal","","","https://example.invalid/a","","","","","","","","","","","","","","","","","K01","C01","P1;P2","MTD;ISR","core","A. Summary
+Ví dụ, ""synthetic"".
+
+1. Research Problem
+Example only.","fulltext_reviewed","Synthetic evidence only","Synthetic abstract","",""
+"synthetic_b","inproceedings","conference","Synthetic Author B","Synthetic ISR example","2022","","Synthetic Conference","","https://example.invalid/b","","","","","","","","","","","","","","","","","K07","","P2;P1","MTD;ISR","supporting","","abstract","","","",""
+"synthetic_c","misc","","","Synthetic unknown year example","","","","","https://example.invalid/c","","","","","","","","","","","","","","","","","","","","MTD;CFI","","","evidence_verified","Synthetic verification evidence only","","",""
