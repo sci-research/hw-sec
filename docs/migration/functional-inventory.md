@@ -1,5 +1,7 @@
 # LTM-R1.2 — Functional Feature Inventory
 
+> **Superseded target architecture:** Original source feature descriptions and early storage proposals are historical. F01.01 and F01.02 are removed; target behavior follows revised parity matrix. See [ADR-001](adr-001-csv-only-framework.md), [master plan](master-plan.md) and [functional parity matrix](functional-parity-matrix.md).
+
 Audit: 2026-12-01. Source baseline [e764dfd](https://github.com/HWArch4MTD/research/commit/e764dfd51c0f79a0eac2edf5e70caef7e0a9189c). See [R1.1](source-inventory.md). Static audit of HTML controls, JS handlers and core code; no runtime or test execution. Functional IDs below are stable migration acceptance references; preserve behavior unless explicitly approved. Storage adaptations target IndexedDB, not repository writes.
 
 ## Feature register
