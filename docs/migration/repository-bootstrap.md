@@ -29,5 +29,5 @@ Root .gitignore excludes generated artifacts, environment files and research dat
 | R2.2 Package & Dependency Configuration | Complete — genuine lockfile and npm ci verified; [security/license gates remain](dependency-configuration.md) |
 | R2.3 Reproducible Static Build System | Complete scaffold — [runner evidence](static-build.md) |
 | R2.4 Test Infrastructure | Complete — [6 unit + 2 E2E passed](test-infrastructure.md) |
-| R2.5 GitHub Actions CI Foundation | Partial — [CI committed; runner verification](ci-foundation.md) |
-| R2.6 Repository Bootstrap Acceptance | Pending |
+| R2.5 GitHub Actions CI Foundation | Complete — [3/3 CI jobs successful](ci-foundation.md) |
+| R2.6 Repository Bootstrap Acceptance | Next |
