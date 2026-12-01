@@ -35,3 +35,7 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Static build staging and local audit output
+.build-*/
+npm-audit-report.json
