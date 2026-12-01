@@ -27,10 +27,10 @@ test("R3.6 app allowlist is complete and has no unlisted non-vendor files",()=>{
 test("R3.6 HTML, CSS fonts and runtime icon references close under /hw-sec/",async()=>{
   const html=await readFile(new URL("index.html",dist),"utf8");
   const refs=[...html.matchAll(/<(?:script|link|img|source)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)].map(m=>m[1]);
-  assert.equal(refs.length,16);
+  assert.equal(refs.length,17);
   for(const ref of refs)verify(ref,"index.html");
   const scriptOrder=[...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(scriptOrder,["core/catalogue-core.js","vendor/echarts/echarts.min.js","analytics/chart-theme.js","analytics/analytics-core.js","analytics/analytics.js","core/publication-tags.js","vendor/markdown-it/markdown-it.min.js","vendor/katex/katex.min.js","workspace/notes-renderer.js","workspace/paper-workspace.js","publications/manager.js"]);
+  assert.deepEqual(scriptOrder,["core/catalogue-core.js","core/catalogue-state.js","vendor/echarts/echarts.min.js","analytics/chart-theme.js","analytics/analytics-core.js","analytics/analytics.js","core/publication-tags.js","vendor/markdown-it/markdown-it.min.js","vendor/katex/katex.min.js","workspace/notes-renderer.js","workspace/paper-workspace.js","publications/manager.js"]);
   let fonts=0;
   for(const css of [...paths].filter(p=>p.endsWith(".css"))){
     const text=(await readFile(new URL(css,dist),"utf8")).replace(/\/\*[\s\S]*?\*\//g,"");
