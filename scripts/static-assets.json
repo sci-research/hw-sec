@@ -1,6 +1,19 @@
 {
   "app": [
-    "index.html"
+    "index.html",
+    "core/catalogue-core.js",
+    "core/publication-tags.js",
+    "publications/manager.js",
+    "workspace/paper-workspace.js",
+    "workspace/notes-renderer.js",
+    "analytics/analytics-core.js",
+    "analytics/analytics.js",
+    "analytics/chart-theme.js",
+    "styles/manager.css",
+    "styles/paper-workspace.css",
+    "styles/analytics.css",
+    "config/publication-tags.yaml",
+    "templates/research-notes-template.md"
   ],
-  "note": "Explicit source allowlist. R3 adds migrated app modules; never add catalogue or fixtures."
+  "note": "Explicit integrated application allowlist. No catalogue or test fixtures. R3.6 verifies complete static asset closure."
 }
