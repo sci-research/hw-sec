@@ -31,3 +31,6 @@ Run [46686496960](https://github.com/sci-research/hw-sec/actions/runs/4668649696
 
 ## Subsequent runner evidence
 Combined R3.2–R3.4 [run 46687640538](https://github.com/sci-research/hw-sec/actions/runs/46687640538), job 142785989080: Python 3.12.16 setup and oracle installation succeeded, 73 Node tests passed (0 failed), including all Catalogue, Analytics source/golden, structured notes, tag and workspace unit tests; 14 Python oracle tests passed (0.438s). Actual unit/algorithm and independent validator gates for R3.2/R3.3 accepted. Browser harness job still in progress at this check; full UI/functional parity not claimed.
+
+## R3.4 final browser acceptance
+Run 46687640538 concluded success, 3/3 jobs. Job 142785989541 logs confirm 5 Chromium tests passed (2.3s), including all three isolated workspace/renderer harness cases. R3.4 module acceptance complete; manager integration remains R3.5/R4. Deferred summary/50% source test restored in R3.5.
