@@ -28,7 +28,10 @@ test("V2 to V1 import cannot delete summaries",()=>{
  assert.throws(()=>C.applyImport(p,[a],[{line:2,action:"update",fields:["notes"]}]),/explicit section/);
  const out=C.applyImport(p,[a],[{line:2,action:"update",fields:["notes"],noteSections:["research_problem"]}]).rows[0];assert.equal(C.noteSummary(out.notes),"keep");assert.equal(C.noteSections(out.notes).find(x=>x.id==="ex_summary").body,"keep too");
 });
-// Original source list/workspace DOM contract test moves to R3.5, when manager and HTML are migrated.
+test("list/workspace use summary key and 50 percent column",()=>{
+ const js=fs.readFileSync("src/publications/manager.js","utf8"),html=fs.readFileSync("src/index.html","utf8"),work=fs.readFileSync("src/workspace/paper-workspace.js","utf8");
+ assert.ok(js.includes("C.noteSummary(r.notes)"));assert.ok(html.includes('class="publication-table"><colgroup><col style="width:50%">'));assert.ok(work.includes("Catalogue.noteDisplaySections"));assert.ok(work.includes("p.heading"));
+});
 test("all four synthetic batch packets have eight sections and summaries",()=>{
  for(let n=1;n<=4;n++){const rows=C.parseCSV(fs.readFileSync("tests/fixtures/notes-batch"+n+".csv","utf8"));assert.equal(rows.length,5);for(const r of rows){assert.equal(C.noteSections(r.notes).length,8);assert.ok(C.noteSummary(r.notes));assert.ok(C.noteSections(r.notes).find(x=>x.id==="ex_summary").body);}}
 });
